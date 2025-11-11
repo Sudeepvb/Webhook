@@ -7,17 +7,13 @@ import org.springframework.context.annotation.Bean;
 import com.example.webhook.service.WebhookService;
 
 @SpringBootApplication
-public class WebhookApp {
-
+public class WebhookApplication {
     public static void main(String[] args) {
-        SpringApplication.run(WebhookApp.class, args);
+        SpringApplication.run(WebhookApplication.class, args);
     }
 
-    // CommandLineRunner executes on startup automatically (no controller required)
     @Bean
     CommandLineRunner runner(WebhookService webhookService) {
-        return args -> {
-            webhookService.executeFlow();
-        };
+        return args -> webhookService.executeFlow();
     }
 }
