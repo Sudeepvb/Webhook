@@ -1,9 +1,18 @@
 package com.example.webhook.model;
 
-import lombok.Data;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
-@Data
 public class GenerateWebhookResponse {
-    private String status;
-    private String message;
+    private String webhook;
+    private String accessToken;
+
+    public GenerateWebhookResponse() {}
+
+    @JsonProperty("webhook")
+    public String getWebhook() { return webhook; }
+    public void setWebhook(String webhook) { this.webhook = webhook; }
+
+    @JsonProperty("accessToken")
+    public String getAccessToken() { return accessToken; }
+    public void setAccessToken(String accessToken) { this.accessToken = accessToken; }
 }

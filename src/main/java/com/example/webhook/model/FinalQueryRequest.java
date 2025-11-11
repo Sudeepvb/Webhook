@@ -1,8 +1,11 @@
 package com.example.webhook.model;
 
-import lombok.Data;
-
-@Data
 public class FinalQueryRequest {
-    private String query;
+    private String finalQuery;
+
+    public FinalQueryRequest() {}
+    public FinalQueryRequest(String finalQuery) { this.finalQuery = finalQuery; }
+
+    public String getFinalQuery() { return finalQuery; }
+    public void setFinalQuery(String finalQuery) { this.finalQuery = finalQuery; }
 }
